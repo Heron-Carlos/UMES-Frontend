@@ -1,0 +1,211 @@
+.validation-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.validation-header__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-gray-800);
+  margin-bottom: 10px;
+}
+
+.validation-header__description {
+  color: var(--color-gray-600);
+  font-size: 1rem;
+}
+
+/* Form */
+.validation-form-card {
+  margin-bottom: 24px;
+}
+
+.validation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.validation-form__row {
+  display: flex;
+  gap: 12px;
+}
+
+.validation-form__row .form-input {
+  flex: 1;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+.validation-form__row .btn {
+  flex-shrink: 0;
+  padding: 0 28px;
+}
+
+/* Result containers */
+.validation-result {
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.validation-result--invalid {
+  background: var(--color-error-bg);
+  border: 1.5px solid var(--color-error);
+}
+
+.validation-result--valid {
+  background: var(--color-success-bg);
+  border: 1.5px solid var(--color-success);
+  align-items: stretch;
+  text-align: left;
+}
+
+.validation-result__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.validation-result__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.validation-result--invalid .validation-result__icon {
+  background: var(--color-error);
+  color: white;
+}
+
+.validation-result--valid .validation-result__icon {
+  background: var(--color-success);
+  color: white;
+}
+
+.validation-result__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-gray-800);
+  margin-bottom: 4px;
+}
+
+.validation-result__subtitle {
+  font-size: 0.85rem;
+  color: var(--color-gray-600);
+}
+
+.validation-result__message {
+  color: var(--color-gray-600);
+  font-size: 0.95rem;
+}
+
+.validation-result__body {
+  text-align: center;
+}
+
+.validation-result__btn {
+  align-self: center;
+}
+
+/* Card display */
+.validation-card {
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-gray-200);
+  overflow: hidden;
+}
+
+.validation-card__badge {
+  background: var(--color-success);
+  padding: 8px 20px;
+}
+
+.validation-card__badge-text {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+}
+
+.validation-card__info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.validation-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.validation-card__row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.validation-card__label {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.validation-card__value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+  text-align: right;
+}
+
+.validation-card__footer {
+  padding: 16px 20px;
+  background: var(--color-gray-50);
+  border-top: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.validation-card__logo {
+  height: 32px;
+  width: auto;
+  mix-blend-mode: screen;
+  background: #000;
+  border-radius: 50%;
+}
+
+.validation-card__issuer {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .validation-form__row {
+    flex-direction: column;
+  }
+
+  .validation-form__row .btn {
+    width: 100%;
+    padding: 14px 28px;
+    font-size: 1rem;
+    min-height: 48px;
+  }
+}

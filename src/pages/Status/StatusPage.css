@@ -1,0 +1,115 @@
+.status-page__hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.status-page__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.status-page__subtitle {
+  color: var(--color-gray-600);
+}
+
+.status-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-result {
+  margin-top: 20px;
+}
+
+.status-result__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.status-result__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-gray-800);
+}
+
+.status-result__cpf {
+  font-size: 0.85rem;
+  color: var(--color-gray-400);
+}
+
+.status-result__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.status-timeline__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  position: relative;
+}
+
+.status-timeline__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-gray-200);
+}
+
+.status-timeline__item--done::after {
+  background-color: var(--color-primary);
+}
+
+.status-timeline__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-gray-200);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.status-timeline__item--done .status-timeline__dot {
+  background-color: var(--color-primary);
+}
+
+.status-timeline__item--active .status-timeline__dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.status-timeline__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.status-timeline__label {
+  font-size: 0.9rem;
+  color: var(--color-gray-400);
+  font-weight: 500;
+}
+
+.status-timeline__item--done .status-timeline__label,
+.status-timeline__item--active .status-timeline__label {
+  color: var(--color-gray-800);
+  font-weight: 600;
+}
+
+.status-timeline__date {
+  font-size: 0.78rem;
+  color: var(--color-gray-400);
+}

@@ -1,0 +1,59 @@
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-upload__area {
+  border: 2px dashed var(--color-gray-200);
+  border-radius: var(--border-radius);
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+  background-color: var(--color-gray-50);
+}
+
+.file-upload__area:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.file-upload__area--error {
+  border-color: var(--color-error);
+}
+
+.file-upload__icon {
+  font-size: 2rem;
+}
+
+.file-upload__text {
+  font-size: 0.9rem;
+  color: var(--color-gray-600);
+  font-weight: 500;
+}
+
+.file-upload__hint {
+  font-size: 0.78rem;
+  color: var(--color-gray-400);
+}
+
+.file-upload__preview {
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: var(--border-radius);
+}
+
+.file-upload__name {
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.file-upload__input {
+  display: none;
+}

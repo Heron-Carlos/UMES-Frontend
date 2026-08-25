@@ -1,0 +1,110 @@
+.activation-card {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.activation-card__header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.activation-card__icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.activation-card__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.activation-card__subtitle {
+  color: var(--color-gray-600);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.activation-card__alert {
+  margin-bottom: 20px;
+}
+
+.activation-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.activation-card__code-input {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field__hint {
+  font-size: 0.78rem;
+  color: var(--color-gray-400);
+  margin-top: 4px;
+  display: block;
+}
+
+.activation-card__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  color: var(--color-gray-600);
+}
+
+.activation-card__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.activation-card__icon--success { filter: none; }
+.activation-card__icon--warn    { filter: none; }
+.activation-card__icon--error   { filter: none; }
+
+.student-info {
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--border-radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.student-info__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.student-info__label {
+  font-size: 0.78rem;
+  color: var(--color-gray-400);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+}
+
+.student-info__value {
+  font-size: 0.9rem;
+  color: var(--color-gray-800);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}

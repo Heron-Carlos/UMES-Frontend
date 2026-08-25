@@ -1,0 +1,114 @@
+.payment-info {
+  background-color: var(--color-primary-light);
+  border-left: 4px solid var(--color-primary);
+  padding: 14px 16px;
+  border-radius: var(--border-radius);
+  color: var(--color-gray-800);
+}
+
+.payment-info__text {
+  font-size: 0.95rem;
+}
+
+.payment-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+}
+
+.payment-qr__image {
+  width: 220px;
+  height: 220px;
+  border-radius: var(--border-radius);
+}
+
+.payment-qr__details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.payment-qr__label {
+  font-size: 0.78rem;
+  color: var(--color-gray-400);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payment-qr__value {
+  font-size: 0.9rem;
+  color: var(--color-gray-800);
+  font-weight: 500;
+}
+
+.payment-qr__amount {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.payment-qr__copy {
+  width: 100%;
+  max-width: 400px;
+}
+
+.payment-qr__copy-label {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+  margin-bottom: 8px;
+}
+
+.payment-qr__copy-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.payment-qr__code {
+  font-size: 0.75rem;
+  background-color: var(--color-gray-100);
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-gray-600);
+}
+
+.payment-qr__loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 40px;
+  color: var(--color-gray-600);
+}
+
+@media (max-width: 480px) {
+  .payment-qr {
+    padding: 16px;
+  }
+
+  .payment-qr__image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .payment-qr__copy-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-qr__copy-row .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,99 @@
+.admin-validations__total {
+  display: flex;
+  align-items: center;
+}
+
+.admin-validations__count {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 99px;
+}
+
+.table__name {
+  font-weight: 600;
+}
+
+.table__mono {
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+}
+
+.table__ip {
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Mobile: tabela vira cards ── */
+@media (max-width: 640px) {
+  .table-wrapper {
+    overflow-x: visible;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .table {
+    min-width: unset !important;
+    width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .table tr {
+    display: block;
+    background: var(--color-white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-gray-100);
+    padding: 14px 16px;
+  }
+
+  .table td {
+    display: block;
+    padding: 6px 0;
+    border-bottom: none;
+    font-size: 0.9rem;
+  }
+
+  .table td::before {
+    display: block;
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  /* Primeira coluna (nome): cabeçalho sem label */
+  .table td:first-child {
+    display: block;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--color-gray-100);
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .table td:first-child::before {
+    display: none;
+  }
+
+  /* Ocultar IP em telas muito pequenas para não poluir */
+  .table__ip {
+    font-size: 0.75rem;
+  }
+}

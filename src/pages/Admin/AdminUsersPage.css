@@ -1,0 +1,140 @@
+.users-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.users-page__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-gray-800);
+}
+
+.users-page__form {
+  margin-bottom: 20px;
+}
+
+.users-page__form-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.users-page__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.users-table td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--color-gray-100);
+  vertical-align: middle;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table__name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.users-table__you {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ── Mobile: tabela vira cards ── */
+@media (max-width: 640px) {
+  .users-page__fields {
+    max-width: 100%;
+  }
+
+  .users-table thead {
+    display: none;
+  }
+
+  .users-table,
+  .users-table tbody {
+    display: block;
+  }
+
+  .users-table tr {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .users-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .users-table td {
+    display: block;
+    padding: 4px 0;
+    border-bottom: none;
+    font-size: 0.9rem;
+  }
+
+  .users-table td::before {
+    display: block;
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .users-table td:first-child {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-gray-100);
+  }
+
+  .users-table td:first-child::before {
+    display: none;
+  }
+
+  .users-table td:last-child {
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+
+  .users-table td:last-child::before {
+    display: none;
+  }
+}

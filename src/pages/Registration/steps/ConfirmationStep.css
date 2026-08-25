@@ -1,0 +1,88 @@
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.confirmation__icon {
+  font-size: 4rem;
+}
+
+.confirmation__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.confirmation__text {
+  color: var(--color-gray-600);
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.confirmation__card {
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--border-radius-lg);
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmation__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.confirmation__label {
+  font-size: 0.85rem;
+  color: var(--color-gray-400);
+  font-weight: 600;
+}
+
+.confirmation__value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-gray-800);
+}
+
+.confirmation__value--primary {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.confirmation__steps {
+  text-align: left;
+  width: 100%;
+  max-width: 400px;
+}
+
+.confirmation__steps-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+  margin-bottom: 10px;
+}
+
+.confirmation__timeline {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-gray-600);
+  font-size: 0.9rem;
+}
+
+.confirmation__timeline li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-gray-100);
+}

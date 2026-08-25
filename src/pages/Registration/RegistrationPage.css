@@ -1,0 +1,16 @@
+.registration-page__hero {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.registration-page__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.registration-page__subtitle {
+  color: var(--color-gray-600);
+  font-size: 1rem;
+}

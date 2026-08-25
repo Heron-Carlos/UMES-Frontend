@@ -1,0 +1,136 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-primary-light);
+}
+
+.step__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.step__error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  border: 1px solid #feb2b2;
+}
+
+@media (max-width: 480px) {
+  .step__actions {
+    flex-direction: column-reverse;
+  }
+
+  .step__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ── Date Input ───────────────────────────────── */
+.date-input {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 16px;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  transition: border-color var(--transition);
+  height: 48px;
+}
+
+.date-input:focus-within {
+  border-color: var(--color-primary);
+}
+
+.date-input--error {
+  border-color: var(--color-error);
+}
+
+.date-input__part {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  color: var(--color-gray-800);
+  text-align: center;
+  width: 2.2em;
+  padding: 0;
+  height: 100%;
+}
+
+.date-input__part--year {
+  width: 3.6em;
+  text-align: left;
+}
+
+.date-input__part::placeholder {
+  color: var(--color-gray-400);
+}
+
+.date-input__sep {
+  color: var(--color-gray-400);
+  font-size: 1rem;
+  user-select: none;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* ── Photo guidelines ─────────────────────────── */
+.photo-guidelines {
+  background: #f0fafa;
+  border: 1.5px solid var(--color-primary-light, #4db6ac);
+  border-radius: var(--border-radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.photo-guidelines__title {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.photo-guidelines__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.photo-guidelines__list li {
+  font-size: 0.875rem;
+  color: var(--color-gray-700);
+}
+
+.photo-guidelines__note {
+  font-size: 0.82rem;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+}
