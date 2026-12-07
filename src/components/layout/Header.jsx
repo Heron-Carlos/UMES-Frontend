@@ -20,17 +20,25 @@ export default function Header() {
 
   const isActive = (to) => location.pathname === to;
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const header = document.querySelector('.header');
+    const offset = header ? header.getBoundingClientRect().height + 8 : 16;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
+
   const handleNavClick = (link, e) => {
     closeMenu();
     if (link.hash) {
       e.preventDefault();
       if (location.pathname === '/') {
-        document.getElementById(link.hash)?.scrollIntoView({ behavior: 'smooth' });
+        // Fecha o menu mobile antes de calcular o offset do header
+        window.setTimeout(() => scrollToSection(link.hash), 50);
       } else {
-        navigate('/');
-        setTimeout(() => {
-          document.getElementById(link.hash)?.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
+        navigate({ pathname: '/', hash: `#${link.hash}` });
       }
     }
   };

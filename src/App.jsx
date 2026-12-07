@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { AdminAuthProvider } from './context/AdminAuthContext';
+import ScrollToTop from './components/layout/ScrollToTop';
 
 import HomePage from './pages/Home/HomePage';
 import AboutPage from './pages/About/AboutPage';
@@ -31,6 +32,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AdminAuthProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/o-que-e" element={<AboutPage />} />

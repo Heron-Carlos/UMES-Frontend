@@ -33,6 +33,18 @@
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Compensa o header sticky ao ir para âncoras (#faq, #movimento, etc.) */
+[id] {
+  scroll-margin-top: 120px;
+}
+
+@media (max-width: 640px) {
+  [id] {
+    scroll-margin-top: 88px;
+  }
 }
 
 body {
