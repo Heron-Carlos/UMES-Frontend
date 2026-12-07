@@ -4,24 +4,17 @@
   font-size: 0.875rem;
 }
 
-/* footer usa largura maior que o container padrão */
-.footer .container,
-.footer__main {
-  max-width: 1200px;
-}
-
 /* ── Main area ────────────────────────────────── */
-.footer__main {
+/* Usa seletor mais específico para não perder o padding
+   vertical para a classe .container (padding: 0 20px) */
+.footer .footer__main {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1.4fr;
   gap: 64px;
-  padding-top: 120px;
-  padding-bottom: 120px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   max-width: 1200px;
   margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding: 80px 24px 72px;
+  box-sizing: border-box;
 }
 
 /* ── Col brand ────────────────────────────────── */
@@ -62,6 +55,14 @@
   max-width: 300px;
 }
 
+.footer__cnpj {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.02em;
+}
+
 /* ── Col links ────────────────────────────────── */
 .footer__col-title {
   font-size: 0.72rem;
@@ -78,7 +79,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .footer__link {
@@ -98,7 +99,7 @@
 .footer__contact-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .footer__contact-btn {
@@ -140,22 +141,23 @@
 }
 
 /* ── Bottom bar ───────────────────────────────── */
-.footer__bottom {
-  padding: 28px 0;
+.footer .footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 36px 0 40px;
+  box-sizing: border-box;
 }
 
-.footer__bottom .container,
-.footer__bottom-inner {
-  max-width: 1200px;
-}
-
-.footer__bottom-inner {
+.footer .footer__bottom-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
 }
 
 .footer__bottom-right {
@@ -164,9 +166,10 @@
 
 /* ── Responsive ───────────────────────────────── */
 @media (max-width: 900px) {
-  .footer__main {
+  .footer .footer__main {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
+    padding: 64px 24px 56px;
   }
 
   .footer__col--brand {
@@ -179,16 +182,19 @@
 }
 
 @media (max-width: 580px) {
-  .footer__main {
+  .footer .footer__main {
     grid-template-columns: 1fr;
     gap: 36px;
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding: 56px 20px 48px;
   }
 
-  .footer__bottom-inner {
+  .footer .footer__bottom {
+    padding: 28px 0 32px;
+  }
+
+  .footer .footer__bottom-inner {
     flex-direction: column;
     text-align: center;
-    gap: 4px;
+    gap: 10px;
   }
 }

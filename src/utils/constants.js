@@ -1,3 +1,16 @@
+export const ORG_INFO = {
+  name: 'UMES Betim',
+  cnpj: '28.792.827/0001-02',
+  cnpjDigits: '28792827000102',
+  email: 'umessbetim@gmail.com',
+  teamEmails: [
+    { name: 'Mayra', email: 'mayraacademico44@gmail.com' },
+    { name: 'Sammy', email: 'samara.sammy007@gmail.com' },
+  ],
+  cardPrice: '40.00',
+  cardPriceLabel: 'R$ 40,00',
+};
+
 export const STATUS_LABELS = {
   pending_payment: 'Aguardando Pagamento',
   payment_review: 'Em Análise',

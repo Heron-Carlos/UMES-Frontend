@@ -74,8 +74,8 @@
 
 .about-section__inner {
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 56px;
+  grid-template-columns: 1fr minmax(340px, 480px);
+  gap: 48px;
   align-items: start;
 }
 
@@ -114,86 +114,43 @@
   font-size: 0.97rem;
 }
 
-/* ── Card mockup ──────────────────────────────── */
-.about-card-mockup {
-  background: linear-gradient(135deg, #0097a7 0%, #00695c 100%);
-  border-radius: 12px;
-  padding: 20px;
-  color: var(--color-white);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+/* ── Card stack (frente + verso) ──────────────── */
+.about-section__image-area {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 240px;
-}
-
-.about-card-mockup__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.about-card-mockup__org {
-  font-weight: 800;
-  font-size: 0.9rem;
-  opacity: 0.95;
-}
-
-.about-card-mockup__type {
-  font-size: 0.7rem;
-  opacity: 0.75;
-  text-align: right;
-}
-
-.about-card-mockup__photo-placeholder {
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px dashed rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  padding: 16px;
-  text-align: center;
-  font-size: 1.8rem;
-}
-
-.about-card-mockup__photo-placeholder p {
-  margin: 6px 0 0;
-  font-size: 0.72rem;
-  opacity: 0.8;
-}
-
-.about-card-mockup__info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.about-card-mockup__name {
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.3px;
-}
-
-.about-card-mockup__school,
-.about-card-mockup__cpf {
-  font-size: 0.72rem;
-  opacity: 0.8;
-}
-
-.about-card-mockup__footer {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-top: auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  padding-top: 10px;
+  justify-content: center;
 }
 
-.about-card-mockup__qr {
-  font-size: 1.3rem;
+.about-card-stack {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.about-card-mockup__validity {
-  font-size: 0.72rem;
-  opacity: 0.75;
+.about-card-stack__item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-card-stack__item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 80, 85, 0.18);
+}
+
+.about-card-stack__item figcaption {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+  text-align: center;
 }
 
 /* ── Quem pode ────────────────────────────────── */
@@ -413,9 +370,12 @@
     gap: 32px;
   }
 
-  .about-card-mockup {
-    max-width: 320px;
-    margin: 0 auto;
+  .about-card-stack {
+    max-width: 100%;
+  }
+
+  .about-card-stack__item img {
+    border-radius: 12px;
   }
 
   .about-section {

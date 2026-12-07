@@ -59,7 +59,7 @@ const FAQS = [
   {
     question: 'Quanto custa a carteirinha?',
     answer:
-      'O valor é de R$ 30,00, pago via PIX diretamente pelo site durante o cadastro. O comprovante deve ser enviado para análise.',
+      'O valor é de R$ 40,00, pago via PIX diretamente pelo site durante o cadastro. O comprovante deve ser enviado para análise.',
   },
   {
     question: 'Quais documentos preciso enviar?',
@@ -124,25 +124,18 @@ export default function HomePage() {
           </div>
 
           <div className="hero__card-preview">
-            <div className="card-preview">
-              <div className="card-preview__header">
-                <span className="card-preview__label">CARTEIRINHA ESTUDANTIL</span>
-                <span className="card-preview__year">2025/2026</span>
-              </div>
-              <div className="card-preview__photo">
-                <span>📷</span>
-              </div>
-              <div className="card-preview__info">
-                <div className="card-preview__name">Nome do Estudante</div>
-                <div className="card-preview__detail">CPF: 000.000.000-00</div>
-                <div className="card-preview__detail">Instituição de Ensino</div>
-              </div>
-              <div className="card-preview__footer">
-                <div className="card-preview__qr">
-                  <div className="card-preview__qr-box">QR</div>
-                </div>
-                <img src="/logo-umes.png" alt="UMES Betim" className="card-preview__logo" />
-              </div>
+            <div className="card-float">
+              <img
+                src="/carteirinha/verso.png"
+                alt=""
+                className="card-float__img card-float__img--back"
+                aria-hidden="true"
+              />
+              <img
+                src="/carteirinha/frente.png"
+                alt="Modelo da Carteirinha Estudantil (frente e verso)"
+                className="card-float__img card-float__img--front"
+              />
             </div>
           </div>
         </div>
@@ -151,7 +144,7 @@ export default function HomePage() {
       <section className="stats">
         <div className="container stats__grid">
           <div className="stats__item">
-            <strong>R$ 30</strong>
+            <strong>R$ 40</strong>
             <span>Valor único</span>
           </div>
           <div className="stats__item">

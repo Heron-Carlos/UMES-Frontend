@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ORG_INFO } from '../../utils/constants';
 import './Footer.css';
 
 const WHATSAPP_NUMBER = '5531900000000';
@@ -16,7 +17,7 @@ const QUICK_LINKS = [
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__main">
+      <div className="footer__main">
 
         {/* Col 1 — brand */}
         <div className="footer__col footer__col--brand">
@@ -31,6 +32,7 @@ export default function Footer() {
             Entidade estudantil oficial representando os estudantes secundaristas de Betim — MG.
             Emissora da Carteirinha Estudantil com validade garantida em lei.
           </p>
+          <p className="footer__cnpj">CNPJ: {ORG_INFO.cnpj}</p>
         </div>
 
         {/* Col 2 — links rápidos */}
@@ -62,15 +64,29 @@ export default function Footer() {
             </a>
 
             <a
-              href="mailto:umesbetim@gmail.com"
+              href={`mailto:${ORG_INFO.email}`}
               className="footer__contact-btn footer__contact-btn--email"
             >
               <svg className="footer__btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="2" y="4" width="20" height="16" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
               </svg>
-              umesbetim@gmail.com
+              {ORG_INFO.email}
             </a>
+
+            {ORG_INFO.teamEmails.map((contact) => (
+              <a
+                key={contact.email}
+                href={`mailto:${contact.email}`}
+                className="footer__contact-btn footer__contact-btn--email"
+              >
+                <svg className="footer__btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                {contact.name}: {contact.email}
+              </a>
+            ))}
 
             <a
               href="https://www.instagram.com/umes.betim/"
@@ -89,7 +105,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <div className="container footer__bottom-inner">
+        <div className="footer__bottom-inner">
           <span>© {new Date().getFullYear()} UMES Betim — União Municipal dos Estudantes de Betim</span>
           <span className="footer__bottom-right">Todos os direitos reservados</span>
         </div>

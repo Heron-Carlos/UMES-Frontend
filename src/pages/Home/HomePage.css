@@ -60,102 +60,128 @@
   padding: 16px 36px;
 }
 
-/* Card preview */
+/* Card float (frente + verso, trocam de lugar) */
 .hero__card-preview {
   flex-shrink: 0;
+  width: min(420px, 46vw);
+  perspective: 1200px;
 }
 
-.card-preview {
-  width: 280px;
-  background: var(--color-white);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  color: var(--color-gray-800);
+.card-float {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  min-height: 220px;
 }
 
-.card-preview__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+.card-float__img {
+  position: absolute;
+  width: 78%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.35));
+  user-select: none;
+  pointer-events: none;
+  animation: card-role-cycle 10s ease-in-out infinite;
 }
 
-.card-preview__label {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  text-transform: uppercase;
+.card-float__img--back {
+  /* começa no papel de verso; o delay inverte o ciclo com a frente */
+  animation-delay: -5s;
 }
 
-.card-preview__year {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--color-gray-600);
-  background: var(--color-primary-light);
-  padding: 2px 8px;
-  border-radius: 99px;
+/* 0–42%: papel de frente (direita) + flutuação
+   50–92%: papel de verso (esquerda) + flutuação
+   troca suave entre as fases */
+@keyframes card-role-cycle {
+  0% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(0);
+  }
+  12% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(-14px);
+  }
+  25% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(0);
+  }
+  38% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(-10px);
+  }
+  42% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(0);
+  }
+  50% {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg) translateY(6px);
+  }
+  62% {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg) translateY(-8px);
+  }
+  75% {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg) translateY(6px);
+  }
+  88% {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg) translateY(-6px);
+  }
+  92% {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg) translateY(6px);
+  }
+  100% {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg) translateY(0);
+  }
 }
 
-.card-preview__photo {
-  width: 72px;
-  height: 72px;
-  background: var(--color-gray-100);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-  margin-bottom: 14px;
-  border: 3px solid var(--color-primary-light);
-}
+@media (prefers-reduced-motion: reduce) {
+  .card-float__img {
+    animation: none;
+  }
 
-.card-preview__name {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 4px;
-  color: var(--color-gray-800);
-}
+  .card-float__img--front {
+    left: 22%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(8deg);
+  }
 
-.card-preview__detail {
-  font-size: 0.75rem;
-  color: var(--color-gray-600);
-  margin-bottom: 2px;
-}
-
-.card-preview__info {
-  margin-bottom: 16px;
-}
-
-.card-preview__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--color-gray-200);
-  padding-top: 12px;
-}
-
-.card-preview__qr-box {
-  width: 44px;
-  height: 44px;
-  background: var(--color-gray-100);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--color-gray-600);
-  border: 1px dashed var(--color-gray-400);
-}
-
-.card-preview__logo {
-  height: 36px;
-  width: auto;
-  mix-blend-mode: screen;
-  background: #000;
-  border-radius: 50%;
+  .card-float__img--back {
+    left: 0%;
+    top: 6%;
+    z-index: 1;
+    transform: rotate(-12deg);
+  }
 }
 
 /* ── Stats bar ────────────────────────────────── */
@@ -449,16 +475,18 @@
     text-align: center;
   }
 
-  /* Card preview: menor e centralizado no mobile */
   .hero__card-preview {
-    display: flex;
-    justify-content: center;
-    width: 100%;
+    width: min(340px, 92vw);
+    margin: 0 auto;
   }
 
-  .card-preview {
-    width: 100%;
-    max-width: 300px;
+  .card-float {
+    min-height: 180px;
+  }
+
+  .card-float__img {
+    width: 82%;
+    border-radius: 10px;
   }
 
   .steps,

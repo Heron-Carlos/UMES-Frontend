@@ -2,14 +2,6 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Header.css';
 
-const PARTNER_LOGOS = [
-  { src: '/logo-une.png', alt: 'UNE', blend: true },
-  { src: '/logo-ubes.png', alt: 'UBES' },
-  { src: '/logo-anpg.png', alt: 'ANPG' },
-  { src: '/logo-cuca.png', alt: 'CUCA da UNE/Mineiro' },
-  { src: '/logo-asset11.png', alt: 'Parceiro' },
-];
-
 const NAV_LINKS = [
   { to: '/carteirinha-estudantil', label: 'O que é o Documento do Estudante?' },
   { to: '/gremio-estudantil', label: 'Organize-se no Grêmio Estudantil' },
@@ -81,20 +73,6 @@ export default function Header() {
               <img src="/logo-umes.png" alt="UMES Betim" className="header__logo" />
             </div>
           </Link>
-
-          <div className="header__divider" />
-
-          <div className="header__partners">
-            {PARTNER_LOGOS.map((logo) => (
-              <img
-                key={logo.alt}
-                src={logo.src}
-                alt={logo.alt}
-                className={`header__partner-logo${logo.blend ? ' header__partner-logo--screen' : ''}`}
-                title={logo.alt}
-              />
-            ))}
-          </div>
 
           <div className="header__brand-actions">
             <Link to="/cadastro" className="btn btn--sm header__cta-btn" onClick={closeMenu}>

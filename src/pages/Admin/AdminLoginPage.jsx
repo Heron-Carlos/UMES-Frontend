@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
     <div className="login-page">
       <div className="login-page__card card">
         <div className="login-page__brand">
-          <img src="/logo.png" alt="UMES Betim" className="login-page__logo" />
+          <img src="/logo-umes.png" alt="UMES Betim" className="login-page__logo" />
           <h1 className="login-page__title">Painel Administrativo</h1>
           <p className="login-page__subtitle">UMES Betim — Carteirinha Estudantil</p>
         </div>

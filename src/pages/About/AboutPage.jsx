@@ -111,24 +111,21 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="about-section__image-area">
-              <div className="about-card-mockup">
-                <div className="about-card-mockup__header">
-                  <span className="about-card-mockup__org">UMES Betim</span>
-                  <span className="about-card-mockup__type">Carteirinha Estudantil</span>
-                </div>
-                <div className="about-card-mockup__photo-placeholder">
-                  <span>📸</span>
-                  <p>Foto do<br/>Estudante</p>
-                </div>
-                <div className="about-card-mockup__info">
-                  <span className="about-card-mockup__name">NOME DO ESTUDANTE</span>
-                  <span className="about-card-mockup__school">Escola / Instituição</span>
-                  <span className="about-card-mockup__cpf">CPF: 000.000.000-00</span>
-                </div>
-                <div className="about-card-mockup__footer">
-                  <span className="about-card-mockup__qr">▣ QR Code</span>
-                  <span className="about-card-mockup__validity">Válido: 2025</span>
-                </div>
+              <div className="about-card-stack">
+                <figure className="about-card-stack__item">
+                  <img
+                    src="/carteirinha/frente.png"
+                    alt="Frente da Carteirinha Estudantil"
+                  />
+                  <figcaption>Frente</figcaption>
+                </figure>
+                <figure className="about-card-stack__item">
+                  <img
+                    src="/carteirinha/verso.png"
+                    alt="Verso da Carteirinha Estudantil"
+                  />
+                  <figcaption>Verso</figcaption>
+                </figure>
               </div>
             </div>
           </div>
