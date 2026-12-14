@@ -1,7 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
+import { Loader2 } from 'lucide-react';
 import { listValidations } from '../../services/admin.service';
 import AdminLayout from './components/AdminLayout';
-import './AdminValidationsPage.css';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 const formatDateTime = (iso) => {
   if (!iso) return '—';
@@ -28,70 +38,82 @@ export default function AdminValidationsPage() {
 
   return (
     <AdminLayout>
-      <div className="admin-page">
-        <div className="admin-page__header">
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="admin-page__title">Validações</h1>
-            <p className="admin-page__description">
+            <h1 className="text-2xl font-semibold tracking-tight">Validações</h1>
+            <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">
               Histórico de consultas de carteirinha realizadas pelo site.
             </p>
           </div>
-          <div className="admin-validations__total">
-            {data && (
-              <span className="admin-validations__count">{data.total} validações</span>
-            )}
-          </div>
+          {data && (
+            <Badge variant="secondary" className="w-fit px-3 py-1 text-sm">
+              {data.total} validações
+            </Badge>
+          )}
         </div>
 
         {isLoading && (
-          <div className="admin-page__loading">
-            <span className="spinner" />
+          <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--color-muted-foreground)]">
+            <Loader2 className="h-5 w-5 animate-spin" />
             Carregando validações...
           </div>
         )}
 
         {isError && (
-          <div className="admin-page__error">
-            Erro ao carregar validações. Tente novamente.
-          </div>
+          <Card>
+            <CardContent className="p-6 text-sm text-red-700">
+              Erro ao carregar validações. Tente novamente.
+            </CardContent>
+          </Card>
         )}
 
         {data && data.validations.length === 0 && (
-          <div className="admin-page__empty">
-            <p>Nenhuma validação registrada ainda.</p>
-            <p className="admin-page__empty-hint">
-              As validações aparecem aqui quando alguém consulta uma carteirinha ativa pelo site.
-            </p>
-          </div>
+          <Card>
+            <CardContent className="space-y-1 p-8 text-center">
+              <p className="font-medium">Nenhuma validação registrada ainda.</p>
+              <p className="text-sm text-[var(--color-muted-foreground)]">
+                As validações aparecem aqui quando alguém consulta uma carteirinha ativa pelo site.
+              </p>
+            </CardContent>
+          </Card>
         )}
 
         {data && data.validations.length > 0 && (
-          <div className="table-wrapper">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Estudante</th>
-                  <th>CPF</th>
-                  <th>Instituição</th>
-                  <th>Série</th>
-                  <th>Data / Hora</th>
-                  <th>IP</th>
-                </tr>
-              </thead>
-              <tbody>
+          <Card className="overflow-hidden py-0">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-zinc-50/80 hover:bg-zinc-50/80">
+                  <TableHead>Estudante</TableHead>
+                  <TableHead>CPF</TableHead>
+                  <TableHead>Instituição</TableHead>
+                  <TableHead>Série</TableHead>
+                  <TableHead>Data / Hora</TableHead>
+                  <TableHead>IP</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {data.validations.map((v) => (
-                  <tr key={v.id}>
-                    <td className="table__name">{v.registrations?.name || '—'}</td>
-                    <td data-label="CPF" className="table__mono">{formatCpf(v.registrations?.cpf)}</td>
-                    <td data-label="Escola">{v.registrations?.school_name || '—'}</td>
-                    <td data-label="Série">{v.registrations?.grade || '—'}</td>
-                    <td data-label="Data" className="table__mono">{formatDateTime(v.validated_at)}</td>
-                    <td data-label="IP" className="table__ip">{v.ip_address || '—'}</td>
-                  </tr>
+                  <TableRow key={v.id}>
+                    <TableCell className="font-medium">
+                      {v.registrations?.name || '—'}
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">
+                      {formatCpf(v.registrations?.cpf)}
+                    </TableCell>
+                    <TableCell>{v.registrations?.school_name || '—'}</TableCell>
+                    <TableCell>{v.registrations?.grade || '—'}</TableCell>
+                    <TableCell className="font-mono text-xs text-[var(--color-muted-foreground)]">
+                      {formatDateTime(v.validated_at)}
+                    </TableCell>
+                    <TableCell className="font-mono text-xs text-[var(--color-muted-foreground)]">
+                      {v.ip_address || '—'}
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </Card>
         )}
       </div>
     </AdminLayout>

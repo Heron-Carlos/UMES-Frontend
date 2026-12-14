@@ -2,13 +2,24 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { Copy, Loader2, Search } from 'lucide-react';
 import AdminLayout from './components/AdminLayout';
-import StatusBadge from '../../components/common/StatusBadge';
-import Button from '../../components/common/Button';
+import StatusBadge from '@/components/admin/StatusBadge';
 import { listRegistrations } from '../../services/admin.service';
 import { formatCpf, formatDate, formatPhone } from '../../utils/formatters';
 import { STATUS_LABELS, SHIFT_OPTIONS } from '../../utils/constants';
-import './AdminRegistrationsPage.css';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'Todos' },
@@ -62,124 +73,143 @@ export default function AdminRegistrationsPage() {
 
   return (
     <AdminLayout>
-      <div className="registrations-page">
-        <h1 className="registrations-page__title">Cadastros</h1>
-
-        <div className="registrations-page__filters">
-          <form onSubmit={handleSearch} className="registrations-page__search">
-            <input
-              className="field__input"
-              placeholder="Nome, CPF ou email..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <Button type="submit" variant="outline" size="sm">
-              Buscar
-            </Button>
-          </form>
-
-          <div className="registrations-page__status-filter">
-            {STATUS_OPTIONS.map((opt) => (
-              <button
-                key={opt.value}
-                className={`filter-btn ${status === opt.value ? 'filter-btn--active' : ''}`}
-                onClick={() => handleStatusFilter(opt.value)}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Cadastros</h1>
+          <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            Gerencie solicitações e acompanhe o status de cada estudante.
+          </p>
         </div>
 
+        <Card>
+          <CardContent className="space-y-4 p-4 md:p-6">
+            <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted-foreground)]" />
+                <Input
+                  className="pl-9"
+                  placeholder="Nome, CPF ou email..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              <Button type="submit" variant="outline">
+                Buscar
+              </Button>
+            </form>
+
+            <div className="flex flex-wrap gap-2">
+              {STATUS_OPTIONS.map((opt) => (
+                <Button
+                  key={opt.value}
+                  type="button"
+                  size="sm"
+                  variant={status === opt.value ? 'default' : 'outline'}
+                  className={cn(status !== opt.value && 'bg-transparent')}
+                  onClick={() => handleStatusFilter(opt.value)}
+                >
+                  {opt.label}
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
         {isLoading && (
-          <div className="registrations-page__loading">
-            <span className="spinner" />
+          <div className="flex justify-center py-16">
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--color-muted-foreground)]" />
           </div>
         )}
 
         {data && (
-          <>
-            <p className="registrations-page__count">
-              {data.total} cadastro{data.total !== 1 ? 's' : ''} encontrado{data.total !== 1 ? 's' : ''}
+          <div className="space-y-4">
+            <p className="text-sm text-[var(--color-muted-foreground)]">
+              {data.total} cadastro{data.total !== 1 ? 's' : ''} encontrado
+              {data.total !== 1 ? 's' : ''}
             </p>
 
-            <div className="registrations-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Nome</th>
-                    <th>CPF</th>
-                    <th>Escola</th>
-                    <th>Status</th>
-                    <th>Data</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
+            <Card className="overflow-hidden py-0">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-zinc-50/80 hover:bg-zinc-50/80">
+                    <TableHead>Nome</TableHead>
+                    <TableHead>CPF</TableHead>
+                    <TableHead>Escola</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Data</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {data.registrations.map((reg) => (
-                    <tr key={reg.id}>
-                      <td>
-                        <div className="registrations-table__name">{reg.name}</div>
-                        <div className="registrations-table__email">{reg.email}</div>
-                      </td>
-                      <td data-label="CPF">{formatCpf(reg.cpf)}</td>
-                      <td data-label="Escola">
-                        <span className="registrations-table__school-info">
-                          <div>{reg.school_name}</div>
-                          <div className="registrations-table__grade">{reg.grade} — {reg.shift}</div>
-                        </span>
-                      </td>
-                      <td data-label="Status"><StatusBadge status={reg.status} /></td>
-                      <td data-label="Data">{formatDate(reg.created_at)}</td>
-                      <td>
-                        <div className="registrations-table__actions">
-                          <button
-                            className="registrations-table__copy-btn"
+                    <TableRow key={reg.id}>
+                      <TableCell>
+                        <div className="font-medium">{reg.name}</div>
+                        <div className="text-xs text-[var(--color-muted-foreground)]">
+                          {reg.email}
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-mono text-xs">{formatCpf(reg.cpf)}</TableCell>
+                      <TableCell>
+                        <div>{reg.school_name}</div>
+                        <div className="text-xs text-[var(--color-muted-foreground)]">
+                          {reg.grade} — {reg.shift}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <StatusBadge status={reg.status} />
+                      </TableCell>
+                      <TableCell className="text-[var(--color-muted-foreground)]">
+                        {formatDate(reg.created_at)}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
                             onClick={() => copyStudentInfo(reg)}
-                            title="Copiar informações do estudante"
                           >
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
+                            <Copy />
                             Copiar
-                          </button>
+                          </Button>
                           <Link
                             to={`/admin/cadastros/${reg.id}`}
-                            className="btn btn--outline btn--sm"
+                            className="inline-flex h-9 items-center justify-center rounded-md bg-[var(--color-secondary)] px-3 text-xs font-medium text-[var(--color-secondary-foreground)] transition-colors hover:bg-[#e4e4e7]"
                           >
                             Ver
                           </Link>
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </TableBody>
+              </Table>
+            </Card>
 
             {totalPages > 1 && (
-              <div className="registrations-page__pagination">
+              <div className="flex items-center justify-center gap-4">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={page <= 1}
                   onClick={() => setSearchParams({ page: String(page - 1), status })}
                 >
-                  ← Anterior
+                  Anterior
                 </Button>
-                <span>Página {page} de {totalPages}</span>
+                <span className="text-sm text-[var(--color-muted-foreground)]">
+                  Página {page} de {totalPages}
+                </span>
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={page >= totalPages}
                   onClick={() => setSearchParams({ page: String(page + 1), status })}
                 >
-                  Próxima →
+                  Próxima
                 </Button>
               </div>
             )}
-          </>
+          </div>
         )}
       </div>
     </AdminLayout>

@@ -20,6 +20,7 @@ import AdminValidationsPage from './pages/Admin/AdminValidationsPage';
 import AdminProtectedRoute from './pages/Admin/components/AdminProtectedRoute';
 
 import './index.css';
+import './styles/admin.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -89,7 +90,7 @@ export default function App() {
           position="top-right"
           toastOptions={{
             style: { fontFamily: 'var(--font-family)' },
-            success: { style: { borderLeft: '4px solid #00a5a8' } },
+            success: { style: { borderLeft: '4px solid #0097b2' } },
           }}
         />
       </AdminAuthProvider>

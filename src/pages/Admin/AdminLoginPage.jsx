@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
-import Button from '../../components/common/Button';
-import FormField from '../../components/common/FormField';
-import './AdminLoginPage.css';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -29,44 +30,54 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="login-page">
-      <div className="login-page__card card">
-        <div className="login-page__brand">
-          <img src="/logo-umes.png" alt="UMES Betim" className="login-page__logo" />
-          <h1 className="login-page__title">Painel Administrativo</h1>
-          <p className="login-page__subtitle">UMES Betim — Carteirinha Estudantil</p>
-        </div>
+    <div className="admin-root admin-login">
+      <Card className="admin-login__card">
+        <CardHeader className="admin-login__header">
+          <div className="admin-login__logo-wrap">
+            <img src="/logo-umes-color.png" alt="UMES Betim" className="admin-login__logo" />
+          </div>
+          <div>
+            <CardTitle className="admin-login__title">Painel Administrativo</CardTitle>
+            <CardDescription>UMES Betim — Carteirinha Estudantil</CardDescription>
+          </div>
+        </CardHeader>
 
-        {error && <div className="alert alert--error">{error}</div>}
+        <CardContent>
+          {error && <div className="admin-login__error">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="login-page__form">
-          <FormField label="Email" required>
-            <input
-              type="email"
-              className="field__input"
-              placeholder="admin@umes.org"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </FormField>
+          <form onSubmit={handleSubmit} className="admin-login__form">
+            <div className="admin-login__field">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="admin@umes.org"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="username"
+              />
+            </div>
 
-          <FormField label="Senha" required>
-            <input
-              type="password"
-              className="field__input"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </FormField>
+            <div className="admin-login__field">
+              <Label htmlFor="password">Senha</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+              />
+            </div>
 
-          <Button type="submit" variant="primary" full isLoading={isLoading}>
-            Entrar
-          </Button>
-        </form>
-      </div>
+            <Button type="submit" className="admin-login__submit" isLoading={isLoading}>
+              Entrar
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
